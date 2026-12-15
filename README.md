@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
+![A/B methodology — skill-tree path comparison (original path vs simplified path)](assets/cover.jpg)
+
 This skill gives AI agents a measured, evidence-gated way to change their own skills, SOPs and memory structures: run a baseline, have a second model propose the change, gate the implementation with an automated validator, then let a third, independent model audit the diff item-by-item — so nothing enters the knowledge base on gut feeling, and the executor's blind spots get caught by someone who is not the executor.
 
 ## The Problem
