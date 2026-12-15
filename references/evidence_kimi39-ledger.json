@@ -1,0 +1,304 @@
+{
+ "ledger": [
+  {
+   "src": "WSL Python 不能解析 Windows 磁碟代號路徑",
+   "where": "mem-env-shell.md「路徑與 shell」第1條",
+   "status": "保留",
+   "ok": true,
+   "note": "原文完整搬入。"
+  },
+  {
+   "src": "Hermes terminal 不載入 ~/.bashrc",
+   "where": "mem-env-shell.md「路徑與 shell」第2條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 os.environ.get＋fallback 預設值做法。"
+  },
+  {
+   "src": "含中文的目錄 terminal cp/find/patch 易解析失敗",
+   "where": "mem-env-shell.md「路徑與 shell」第3條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 /tmp 純英文路徑繞道與 skill hermes-agent 指針。"
+  },
+  {
+   "src": "session cwd 被刪/搬後整 session 變磚",
+   "where": "mem-env-shell.md「鐵則」第1條",
+   "status": "保留",
+   "ok": true,
+   "note": "升為鐵則，結論一致。"
+  },
+  {
+   "src": "繞道：execute_code（subprocess cwd=／python os 直寫）",
+   "where": "（無）",
+   "status": "刪除",
+   "ok": false,
+   "note": "磚化 session 的可執行繞道全數消失，屬可操作知識遺漏。"
+  },
+  {
+   "src": "勿在 session cwd 內 rm/mv 該目錄",
+   "where": "mem-env-shell.md「鐵則」第1條",
+   "status": "保留",
+   "ok": true,
+   "note": "與磚化條目合併為鐵則。"
+  },
+  {
+   "src": "WSL ~/.local pip ML 畫圖棧已移除（勿 import torch）",
+   "where": "mem-env-python.md「鐵則」＋「條目」第1條",
+   "status": "保留",
+   "ok": true,
+   "note": "鐵則與條目重複陳述，內容無損。"
+  },
+  {
+   "src": "terminal python3 仍有 PIL 12.1.1＋psd_tools；execute_code 沙箱無",
+   "where": "mem-env-python.md「條目」第2條",
+   "status": "保留",
+   "ok": true,
+   "note": "含需 subprocess python3 的處置。"
+  },
+  {
+   "src": "畫圖生成走 Antigravity",
+   "where": "mem-env-python.md「鐵則」第2條",
+   "status": "保留",
+   "ok": true,
+   "note": "升為鐵則。"
+  },
+  {
+   "src": "Windows 已裝 NVIDIA 581.80 驅動",
+   "where": "mem-env-python.md「條目」第3條",
+   "status": "保留",
+   "ok": true,
+   "note": "保留版本號。"
+  },
+  {
+   "src": "glm-5.3-flash/nvidia 對含圖請求必掛（browser_exec 自動截圖、~13.5K tokens、180s stale ×5）",
+   "where": "mem-env-model.md「模型能力邊界」第1條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "結論保留，但 harness 硬行為來源 tools/browser_use_cli.py:978、×5 abort、無圖請求正常、開網頁實戰不可用等判定依據被刪。"
+  },
+  {
+   "src": "delegation.model 可熱切換子代理模型（免重啟 gateway）",
+   "where": "mem-env-model.md「模型能力邊界」第2條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "指令主體保留，但 delegation.provider google、探针 2.48s 實證、主對話不受影響未保留。"
+  },
+  {
+   "src": "fallback_providers 對 stale/format 類錯誤不觸發",
+   "where": "mem-env-model.md「模型能力邊界」第3條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 agent.log 5 次 stale 實證。"
+  },
+  {
+   "src": "子代理實戰 deleg_95a1cc71：gemini 15 次工具呼叫 376s 穩定",
+   "where": "mem-env-model.md「模型能力邊界」第1條",
+   "status": "蒸餾",
+   "ok": true,
+   "note": "次數與耗時保留，deleg id 省略。"
+  },
+  {
+   "src": "多模態實測 minimax-m3.1-flash／kimi-k3.1-pro（503 退避 45s）",
+   "where": "mem-env-model.md「模型能力邊界」第1條",
+   "status": "蒸餾",
+   "ok": true,
+   "note": "兩模型可用與 503 退避 45s 保留，22.5s/42 測試圖細節省略。"
+  },
+  {
+   "src": "model.base_url 指向本機 NIM 節流 proxy＝單點",
+   "where": "mem-env-model.md「NIM proxy 單點」第1條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "單點與僅剩 gemini 後路保留，但「掛 16h 無人救、開機自啟只顧開機、無 systemd、cron 空」等維運缺口未保留。"
+  },
+  {
+   "src": "防護＝proxy_watchdog.sh（60s 巡檢、pkill＋重啟、log 路徑、開機自啟）",
+   "where": "mem-env-model.md「NIM proxy 單點」第2條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "設定保留，實彈驗證 22:37 偵測→6s 重啟完成未保留。"
+  },
+  {
+   "src": "症狀判讀：errors.log Connection error 風暴→先查 watchdog log 與 8899 埠",
+   "where": "mem-env-model.md「鐵則」第2條",
+   "status": "蒸餾",
+   "ok": true,
+   "note": "判讀順序保留，errors.log 與 base_url=127.0.0.1:8899 定位細節省略。"
+  },
+  {
+   "src": "Hermes terminal background=true「completed exit 0」只是 setsid 包裝層退出",
+   "where": "mem-env-shell.md「路徑與 shell」第6條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 pgrep 確認做法。"
+  },
+  {
+   "src": "pkill -f 測試腳本會自匹配自殺",
+   "where": "mem-env-shell.md「路徑與 shell」第5條",
+   "status": "保留",
+   "ok": true,
+   "note": "括號技巧與殺精確 pid 皆保留。"
+  },
+  {
+   "src": "GTX 1060 6GB＋RAM 7.7GB→4B 舒服／8B 緊／35B-A3B 免談",
+   "where": "mem-env-local-llm.md「硬體上限」第1條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 21.3GB>13.7GB 與等 Qwen4 小模型。"
+  },
+  {
+   "src": "SSD 串流技術（Janas／Edge0／Slipstream／--n-cpu-moe）與三重瓶頸",
+   "where": "mem-env-local-llm.md「硬體上限」第2條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "結論與翻盤條件保留，但方案名、17-30/24-37 tok/s、每 token 0.6-1.7GB、SATA 型號 CT240BX500SSD1、seq 535MB/s 等可查證數據被刪。"
+  },
+  {
+   "src": "Harness² 實測（repo ~/.local/share/harness2、glm-5.3-flash 接入 8899 proxy、OpenCode provider、judge env、harness2-check 全過、run 靜默掛起）",
+   "where": "mem-env-local-llm.md「A/B 驗收方法」末條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "僅剩「框架棄用、repo 留置、run 掛起」一句，接入與驗收細節全數遺失。"
+  },
+  {
+   "src": "LookAtMyQuant（Trellis 混合精度＋Flash-Split＋投機解碼、五段階、3.5GB 版 2.79GB 常駐、品質 −0.2~−1.9pp、CUDA split H100 2.4-3.4 tok/s）",
+   "where": "mem-env-local-llm.md「硬體上限」第2條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "「本機不實用」結論保留，但 repo 路徑、量化階段與效能/品質數據被刪。"
+  },
+  {
+   "src": "ollama 0.40.22 免安裝部署 ~/.local（tarball .tar.zst；舊 .tgz URL 404）",
+   "where": "mem-env-local-llm.md「管線現狀」第1條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "部署與 daemonize 保留，舊 .tgz URL 已死與 terminal background=true 丟包繞道未保留。"
+  },
+  {
+   "src": "qwen3 系全刪，只留 qwen3.5:4b（16K ctx、3.32GB、61.9／32.4 tok/s）",
+   "where": "mem-env-local-llm.md「管線現狀」第2條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "模型與效能保留，但 codex config 已指向 qwen3.5:4b 並實測寫檔通（4,510 tokens）及 Q4_K_M 39.1 基準未保留。"
+  },
+  {
+   "src": "調速規律（Pascal 頻寬瓶頸、KV q8_0 −5%、Q4_K_M→Q4_0 +14%）",
+   "where": "mem-env-local-llm.md「鐵則」第1條＋「管線現狀」第3條",
+   "status": "保留",
+   "ok": true,
+   "note": "三項規律皆保留。"
+  },
+  {
+   "src": "bartowski Qwen_Qwen3-4B-GGUF 全量化＋hf-mirror.com 14.6MB/s",
+   "where": "mem-env-local-llm.md「管線現狀」第4條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 repo 命名規則。"
+  },
+  {
+   "src": "codex 0.177.4 三坑（內建 ollama provider／wire_api responses／exec sandbox）",
+   "where": "mem-env-local-llm.md「codex 接線坑」第1條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 --skip-git-repo-check。"
+  },
+  {
+   "src": "codex 接本地模型須 Modelfile PARAMETER num_ctx 16384",
+   "where": "mem-env-local-llm.md「codex 接線坑」第2條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 8.6K tokens 系統提示原因。"
+  },
+  {
+   "src": "Q4_0 小模型工具呼叫會漂移（重試／亂入 request_user_input XML）",
+   "where": "mem-env-local-llm.md「codex 接線坑」第3條",
+   "status": "蒸餾",
+   "ok": true,
+   "note": "XML 具體範例省略，處置原則保留。"
+  },
+  {
+   "src": "Git 掛載盤 repo git diff 整檔 −/+ 為 CRLF/LF 假差異",
+   "where": "mem-env-shell.md「Git（掛載盤）」",
+   "status": "保留",
+   "ok": true,
+   "note": "含 hollow-game 實證與盤點順序。"
+  },
+  {
+   "src": "已移除全部 GitHub token（.env／.bashrc／auth.json credential_pool）",
+   "where": "mem-env-git.md「GitHub 驗證狀態」第1條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "0 殘留結論保留，註解行與 copilot 2 個 credential_pool 細節未保留。"
+  },
+  {
+   "src": "gh CLI 本就無配置",
+   "where": "（無）",
+   "status": "刪除",
+   "ok": false,
+   "note": "此狀態判斷在新樹完全消失，會導致誤判 gh 可用。"
+  },
+  {
+   "src": "移除 token 後影響：私有 repo push／skill hub 401，需主人給新 token",
+   "where": "mem-env-git.md「GitHub 驗證狀態」第2條",
+   "status": "保留",
+   "ok": true,
+   "note": "含重設 ~/.hermes/.env。"
+  },
+  {
+   "src": "push 方法 inject-and-clean（remote set-url 帶 token→push→還原）",
+   "where": "mem-env-git.md「鐵則」第2條＋「GitHub 驗證狀態」第3條",
+   "status": "保留",
+   "ok": true,
+   "note": "流程完整。"
+  },
+  {
+   "src": "skill 參考檔 glenhsu-setup.md 勿依賴 bashrc token；用 gh-env.sh",
+   "where": "mem-env-git.md「GitHub 驗證狀態」第3條",
+   "status": "蒸餾",
+   "ok": true,
+   "note": "bashrc token 僅註解備份的說明省略。"
+  },
+  {
+   "src": "glehsu/memory-tree repo 真源 ~/.hermes/skills/memory-tree/、~/memory-tree 為鏡像、.archive 草稿",
+   "where": "mem-env-git.md「記憶樹 repo」第1條",
+   "status": "蒸餾",
+   "ok": false,
+   "note": "真源/鏡像分工保留，但刪 productivity/ 重名副本解撞名流程（skill hermes-tool-quirks §3a）與 @bb36666 同步點未保留。"
+  },
+  {
+   "src": "改版走本地 commit＋push；GitHub 網頁端改版後 git pull --ff-only",
+   "where": "mem-env-git.md「記憶樹 repo」第2條",
+   "status": "保留",
+   "ok": true,
+   "note": "含 inject-and-clean 關聯。"
+  }
+ ],
+ "lost": [
+  "session cwd 磚化後的繞道：execute_code（subprocess 指定 cwd=／python os 直寫）——可執行處置手法消失。",
+  "Harness² 接入與驗收細節：OpenCode 自訂 provider「glmproxy/z-ai/glm-5.3-flash」、~/.config/opencode/opencode.json env 欄位自動組 key 不寫明文、judge 走 HARNESS2_JUDGE_BASE_URL 指向 8899、harness2-check 全過、venv .venv 與 demo 免憑證已跑通。",
+  "Harness² run 靜默掛起的定位條件：Config 載入前、models 指令正常、bun 1.3.11/1.3.13 皆同、非認證問題。",
+  "gh CLI 本就無配置（移除 token 後的環境事實）。",
+  "codex config 已改指向 qwen3.5:4b 並實測寫檔通（4,510 tokens 完成任務）。",
+  "qwen3:4b 基準史中的 Q4_K_M 39.1 tok/s 數值。",
+  "LookAtMyQuant 參考路徑與量化細節：GitHub ShinMegamiBoson/lookatmyquant、Trellis 混合精度＋Flash-Split 冷熱分流＋投機解碼、五段階（3.5/5.3/11.8/14/18.6GB）、3.5GB 版 2.79GB 常駐（644 熱 expert）＋17.1GB flash 串流、品質 −0.2~−1.9pp、CUDA split H100 2.4-3.4 tok/s、MLX M5 Max 13.2。",
+  "SSD 串流方案名與量化數據：Janas／Edge0／Slipstream／llama.cpp --n-cpu-moe、35B-A3B 17-30 tok/s、80B 24-37 tok/s、每 token 冷讀 0.6-1.7GB、SATA SSD 型號 CT240BX500SSD1、seq 535MB/s。",
+  "delegation 熱切換的完整設定與證據：delegation.provider google、探针 2.48s 實證生效、主對話不受影響。",
+  "glm 帶圖失敗的機制細節：browser_exec 自動附截圖（harness 硬行為，tools/browser_use_cli.py:978）、stream 180s stale ×5 中止、無圖請求正常、純 glm 做不了需開網頁的實戰。",
+  "NIM proxy 維運缺口：當天掛 16h 無人救、開機自啟只顧開機、無 systemd、cron 空。",
+  "watchdog 實彈驗證數據：22:37 偵測→6s 內重啟完成。",
+  "ollama 部署的失效與繞道：舊 .tgz URL 已死 404、terminal background=true 參數曾被工具層丟包（execute_code Popen 繞道）。",
+  "記憶樹 repo 維運：刪除 productivity/ 重名副本解撞名流程（skill hermes-tool-quirks §3a）、2026-11 @bb36666 同步點。",
+  "GitHub token 移除範圍細節：.env 註解行、auth.json credential_pool.copilot 2 個。",
+  "多模態實測佐證細節：藍底紅圓＋42 測試圖、minimax-m3.1-flash 22.5s 答對、deleg_95a1cc71 代理 id。"
+ ],
+ "spec_check": [
+  "mem-env.md：命名 mem-env-*.md 一致、體積遠低 5KB；具「鐵則／索引」但缺獨立「內容區」段落（僅列索引與鐵則），三段式不完整。",
+  "mem-env-shell.md：體積合規；具「鐵則」但無「索引區」，內容區以「路徑與 shell／Git（掛載盤）」代替，三段式缺一段。",
+  "mem-env-python.md：體積合規；具「鐵則」但無「索引區」，內容區標題用「條目」與其他檔不一致，三段式缺一段。",
+  "mem-env-model.md：體積合規；具「鐵則」但無「索引區」，內容區分「模型能力邊界／NIM proxy 單點」，三段式缺一段。",
+  "mem-env-local-llm.md：體積合規；具「鐵則」但無「索引區」，內容區分四節，三段式缺一段。",
+  "mem-env-git.md：體積合規；具「鐵則」但無「索引區」，內容區分「GitHub 驗證狀態／記憶樹 repo」，三段式缺一段。"
+ ],
+ "verdict": "FAIL"
+}
